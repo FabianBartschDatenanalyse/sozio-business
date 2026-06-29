@@ -1,0 +1,19 @@
+{
+  "catalog_version": "2026-06-28",
+  "created_at": "2026-06-28T17:39:00.936562+00:00",
+  "source": "opendata.swiss and BFS PXWeb profiles exported from Vespa",
+  "resource_count": 22635,
+  "counts": {
+    "retrievable": 22635,
+    "hydrated": 22635,
+    "duckdb_readable": 21963,
+    "materializable": 22616,
+    "join_keys_detected": 21043,
+    "workflow_smoke_passed": 21024
+  },
+  "readiness_snapshot": "2026-06-23T02:01:00Z",
+  "path": "C:\\Users\\fabia\\Documents\\Brian\\SocialResearch\\sozio-research\\products\\sozio-business\\catalog\\resources.sqlite",
+  "size_bytes": 385380352,
+  "sha256": "2ed2a8c1dacc3e0be6a977030c441cb1b2b6c7e63ae0068fd7a7e6073faed71b",
+  "elapsed_seconds": 155.4
+}

@@ -1,0 +1,24 @@
+{
+  "demo_seed": 20260629,
+  "private_resources": 5,
+  "reviewed_join_mappings": 5,
+  "rows": {
+    "stores": 35,
+    "sales_daily": 127925,
+    "employees_monthly": 840,
+    "campaigns": 32,
+    "energy_monthly": 840
+  },
+  "public_population_join_rows": 35,
+  "regression": {
+    "nobs": 127925,
+    "r_squared": 0.8675355334655039,
+    "selected_coefficients": {
+      "sales_area_m2": 1.7412328936655606,
+      "municipality_potential": 0.05657208090287716,
+      "discount_rate": 2911.336049611942,
+      "weekend": 591.9404510056792,
+      "campaign_active": 327.2249501049973
+    }
+  }
+}

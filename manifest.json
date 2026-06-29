@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "sozio-business",
+  "display_name": "Sozio Business",
+  "version": "0.1.0",
+  "description": "Lokale Analyse privater Unternehmensdaten zusammen mit profilierten Schweizer Open Data.",
+  "long_description": "Importiert CSV-, Excel-, Parquet-, JSON- und SQLite-Daten lokal, schlägt kontrollierte Join-Mappings vor und führt reproduzierbare SQL-, Statistik- und Berichtsschritte unter konfigurierbaren Datenschutzregeln aus.",
+  "author": {
+    "name": "Sozio Research"
+  },
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--project", "${__dirname}", "${__dirname}/server.py"],
+      "env": {
+        "SOZIO_BUSINESS_ROOT": "${__dirname}",
+        "SOZIO_BUSINESS_STATE_DIR": "${user_config.state_directory}",
+        "SOZIO_BUSINESS_PRIVACY_MODE": "${user_config.privacy_mode}",
+        "SOZIO_BUSINESS_MINIMUM_GROUP_SIZE": "${user_config.minimum_group_size}",
+        "SOZIO_BUSINESS_MAXIMUM_PRIVATE_ROWS": "${user_config.maximum_private_rows}"
+      }
+    }
+  },
+  "user_config": {
+    "state_directory": {
+      "type": "directory",
+      "title": "Lokaler Datenordner",
+      "description": "Lokaler Ordner für private Daten, Profile, Audit-Log und Berichte.",
+      "required": true,
+      "default": "${DOCUMENTS}/Sozio Business"
+    },
+    "privacy_mode": {
+      "type": "string",
+      "title": "Datenschutzmodus",
+      "description": "protected (empfohlen), standard oder local_only; local_only setzt zusätzlich ein lokales Client-Modell voraus.",
+      "default": "protected",
+      "required": true
+    },
+    "minimum_group_size": {
+      "type": "number",
+      "title": "Minimale Gruppengröße",
+      "description": "Ergebnisse mit expliziten kleineren Gruppen werden blockiert.",
+      "default": 5,
+      "min": 2,
+      "max": 100
+    },
+    "maximum_private_rows": {
+      "type": "number",
+      "title": "Maximale private Ergebniszeilen",
+      "description": "Höchstzahl der in protected/local_only zurückgegebenen privaten Zeilen.",
+      "default": 100,
+      "min": 1,
+      "max": 1000
+    }
+  },
+  "tools_generated": true,
+  "keywords": ["switzerland", "open-data", "business-analysis", "privacy", "statistics"],
+  "license": "Apache-2.0",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "python": ">=3.12,<4.0"
+    }
+  }
+}
